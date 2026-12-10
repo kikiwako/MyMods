@@ -9,10 +9,10 @@ const seconds = (s) => s * 25;
 const minutes = (m) => m * 60 * 25;
 
 // Paladin
-skills.Vengeance.mana = 10;
-skills.Vengeance.Param1 = 175; // base damage
-skills.Vengeance.Param2 = 12;  // damage per level
-skills.Vengeance.Param7 = 3;  // synergy: salvation
+skills.Vengeance.mana = 10; // flat mana cost, from 16
+skills.Vengeance.Param1 = 180; // base damage, from 70
+skills.Vengeance.Param2 = 15;  // damage per level, from 6
+skills.Vengeance.Param7 = 10;  // synergy: salvation, from 2%
 
 skills["Holy Shield"].Param1 = minutes(10); // duration in ticks
 

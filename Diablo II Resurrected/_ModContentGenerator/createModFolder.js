@@ -88,80 +88,80 @@ const getFolderListOfParentDirectory = () => {
         .filter(name => name[0] !== '_');
 }
 
-const getFile = (filePath) => {
-    const content = fs.readFileSync(filePath, 'utf-8') || '';
+// const getFile = (filePath) => {
+//     const content = fs.readFileSync(filePath, 'utf-8') || '';
 
-    if (!content) {
-        console.error(`File at path ${filePath} is empty or cannot be read.`);
-        return null;
-    }
+//     if (!content) {
+//         console.error(`File at path ${filePath} is empty or cannot be read.`);
+//         return null;
+//     }
 
-    return content;
-}
+//     return content;
+// }
 
-const getDataObjectsFromTxtTableFile = (filePath) => {
-    const content = getFile(filePath);
+// const getDataObjectsFromTxtTableFile = (filePath) => {
+//     const content = getFile(filePath);
 
-    if (content == null) return {};
+//     if (content == null) return {};
 
-    const lines = content.split("\r\n");
-    const header = lines.shift().split("\t");
+//     const lines = content.split("\r\n");
+//     const header = lines.shift().split("\t");
 
-    const info = {};
+//     const info = {};
 
-    lines.forEach(line => {
-        const obj = {};
+//     lines.forEach(line => {
+//         const obj = {};
 
-        const lineValues = line.split("\t");
+//         const lineValues = line.split("\t");
 
-        lineValues.forEach((value, index) => {
-            obj[header[index]] = value;
-        });
+//         lineValues.forEach((value, index) => {
+//             obj[header[index]] = value;
+//         });
 
-        const name = lineValues[0].replaceAll(" ", "_");
+//         const name = lineValues[0].replaceAll(" ", "_");
 
-        if (name) info[name] = obj;
-    });
+//         if (name) info[name] = obj;
+//     });
 
-    return {
-        header,
-        info
-    };
-}
+//     return {
+//         header,
+//         info
+//     };
+// }
 
-const getTxtTableFromData = (data) => {
-    let output = data.header.join("\t") + "\r\n";
+// const getTxtTableFromData = (data) => {
+//     let output = data.header.join("\t") + "\r\n";
 
-    for (let key in data.info) {
-        data.header.forEach(headerKey => {
-            output += data.info[key][headerKey] || '';
-            output += '\t';
-        });
-        output += '\r\n';
-    }
+//     for (let key in data.info) {
+//         data.header.forEach(headerKey => {
+//             output += data.info[key][headerKey] || '';
+//             output += '\t';
+//         });
+//         output += '\r\n';
+//     }
 
-    return output;
-}
+//     return output;
+// }
 
-const getObjectFromD2RJSON = (filePath) => {
-    const d2rJsonString = getFile(filePath);
+// const getObjectFromD2RJSON = (filePath) => {
+//     const d2rJsonString = getFile(filePath);
 
-    if (d2rJsonString == null) return {};
+//     if (d2rJsonString == null) return {};
 
 
-    let jsonString = ``;
+//     let jsonString = ``;
 
-    d2rJsonString.split("\n").forEach(line => {
-        if (!line.trim().startsWith("//")) {
-            jsonString += line.trim().split("//")[0];
-        }
-    });
+//     d2rJsonString.split("\n").forEach(line => {
+//         if (!line.trim().startsWith("//")) {
+//             jsonString += line.trim().split("//")[0];
+//         }
+//     });
 
-    jsonString = jsonString.replaceAll(",}", "}");
-    jsonString = jsonString.replaceAll(",]", "]");
+//     jsonString = jsonString.replaceAll(",}", "}");
+//     jsonString = jsonString.replaceAll(",]", "]");
 
-    return { json: JSON.parse(jsonString) };
-}
+//     return { json: JSON.parse(jsonString) };
+// }
 
 MAIN();
 

@@ -65,6 +65,38 @@ const getDataObjectsFromTxtTableFile = (filePath) => {
     };
 }
 
+const getCleanPath = (path) => {
+    let cleanPath = path.replace(/\\/g, '/');
+
+    if (!cleanPath.startsWith('/')) {
+        cleanPath = '/' + cleanPath;
+    }
+
+    return cleanPath;
+}
+const getCleanSourcePath = (path) => {
+    let cleanPath = getCleanPath(path);
+
+    const localTargetPath = GENERATED_FOLDER + getCleanTargetPath(cleanPath);
+
+    // if the file has already been generated, read from there instead
+    if (fs.existsSync(localTargetPath)) {
+        return localTargetPath;
+    }
+
+    return cleanPath;
+}
+
+const getCleanTargetPath = (path) => {
+    let cleanPath = getCleanPath(path);
+
+    if (!cleanPath.startsWith('/data')) {
+        cleanPath = '/data' + cleanPath;
+    }
+
+    return cleanPath;
+}
+
 const getSourcePath = (path) => {
     const deepPath = CURRENT_FOLDER + "/sources/" + path;
     if (fs.existsSync(deepPath)) return deepPath;
@@ -74,12 +106,12 @@ const getSourcePath = (path) => {
 }
 
 const WRAP_readJson = (filename) => {
-    const localSourcePath = getSourcePath(filename);
+    const localSourcePath = getSourcePath(getCleanSourcePath(filename));
     return getObjectFromD2RJSON(localSourcePath);
 }
 
 const WRAP_writeJson = (filename, jsonObject) => {
-    const localTargetPath = GENERATED_FOLDER + "/" + filename;
+    const localTargetPath = GENERATED_FOLDER + "/" + getCleanTargetPath(filename);
 
     fs.mkdirSync(dirname(localTargetPath), { recursive: true });
 
@@ -87,8 +119,8 @@ const WRAP_writeJson = (filename, jsonObject) => {
 }
 
 const WRAP_copyFile = (sourceSubPath, targetSubPath, overwrite = false) => {
-    const localSourcePath = CURRENT_FOLDER + sourceSubPath;
-    const localTargetPath = GENERATED_FOLDER + targetSubPath;
+    const localSourcePath = CURRENT_FOLDER + getCleanSourcePath(sourceSubPath);
+    const localTargetPath = GENERATED_FOLDER + getCleanTargetPath(targetSubPath);
 
     // lazy way to check if both are directories or both are files
     const bothAreDirs = !localSourcePath.includes(".") && !localTargetPath.includes(".");
@@ -132,12 +164,12 @@ const getTxtTableFromData = (data) => {
 }
 
 const WRAP_readTsv = (filename) => {
-    const localSourcePath = getSourcePath(filename);
+    const localSourcePath = getSourcePath(getCleanSourcePath(filename));
     return getDataObjectsFromTxtTableFile(localSourcePath)
 }
 
 const WRAP_writeTsv = (filename, tsvObject) => {
-    const localTargetPath = GENERATED_FOLDER + filename;
+    const localTargetPath = GENERATED_FOLDER + getCleanTargetPath(filename);
 
     fs.mkdirSync(dirname(localTargetPath), { recursive: true });
 

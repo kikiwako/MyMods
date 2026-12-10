@@ -1,0 +1,167 @@
+// DONE
+{
+  "DONE": {
+    "Paladin": {
+      "HolyShield": {
+        "Param1": {
+          // duration baseline
+          "old": 750,
+          "new": 15000
+        }
+      },
+      "Vengeance": {
+        "Param1": {
+          // Damage % baseline
+          "old": 70,
+          "new": 175
+        },
+        "Param2": {
+          // Damage % per level
+          "old": 6,
+          "new": 12
+        },
+        "Param7": {
+          // Damage synergy[salvation]
+          "old": 2,
+          "new": 3
+        },
+        "mana": {
+          "old": 15,
+          "new": 10
+        }
+      }
+    },
+    "Barbarian": {
+      "GrimWard": {
+        "auratargetstate": {
+          "old": "terror",
+          "new": "decrepify"
+        }
+      },
+      "IncreasedSpeed": {
+        "reqskill1": {
+          "old": "Increased Stamina",
+          "new": "NONE"
+        }
+      },
+      "Frenzy": {
+        "auralencalc": {
+          "old": "par7+skill('Increased Stamina'.blvl)*10",
+          "new": "par7+skill('Increased Speed'.blvl)*10"
+        }
+      }
+    },
+    "Druid": {
+      "SpiritOfBarbs": {
+        "MinDam": {
+          "old": 32,
+          "new": 50
+        },
+        "MinLevDam1": {
+          "old": 9,
+          "new": 10
+        },
+        "MinLevDam2": {
+          "old": 18,
+          "new": 30
+        },
+        "MinLevDam3": {
+          "old": 27,
+          "new": 60
+        },
+        "MinLevDam4": {
+          "old": 36,
+          "new": 100
+        },
+        "MinLevDam5": {
+          "old": 45,
+          "new": 150
+        },
+        "newVsOldProgression": [
+          ["lv 1", "32", "50"],
+          ["lv 2", "41", "60"],
+          ["lv 3", "50", "70"],
+          ["lv 4", "59", "80"],
+          ["lv 5", "68", "90"],
+          ["lv 6", "77", "100"],
+          ["lv 7", "86", "110"],
+          ["lv 8", "95", "120"],
+          ["lv 9", "113", "150"],
+          ["lv 10", "131", "180"],
+          ["lv 11", "149", "210"],
+          ["lv 12", "167", "240"],
+          ["lv 13", "185", "270"],
+          ["lv 14", "203", "300"],
+          ["lv 15", "221", "330"],
+          ["lv 16", "239", "360"],
+          ["lv 17", "266", "420"],
+          ["lv 18", "293", "480"],
+          ["lv 19", "320", "540"],
+          ["lv 20", "347", "600"],
+          ["lv 21", "374", "660"],
+          ["lv 22", "401", "720"],
+          ["lv 23", "437", "820"],
+          ["lv 24", "473", "920"],
+          ["lv 25", "509", "1020"],
+          ["lv 26", "545", "1120"],
+          ["lv 27", "581", "1220"],
+          ["lv 28", "617", "1320"],
+          ["lv 29", "662", "1470"],
+          ["lv 30", "707", "1620"],
+          ["lv 31", "752", "1770"],
+          ["lv 32", "797", "1920"],
+          ["lv 33", "842", "2070"],
+          ["lv 34", "887", "2220"],
+          ["lv 35", "932", "2370"],
+          ["lv 36", "977", "2520"],
+          ["lv 37", "1022", "2670"],
+          ["lv 38", "1067", "2820"],
+          ["lv 39", "1112", "2970"],
+          ["lv 40", "1157", "3120"]
+        ]
+      }
+    }
+  }
+}
+
+// # PLANNED
+
+// Amazon
+//     Javelin and Spear
+//         Jab - Synergies? Damage? Rating?
+//         Impale - Less durability? Faster?
+//         Fend - ?
+//     Bow and Crossbow
+//         Magic arrow - Better scaling
+//         Multiple Shot - less mana
+//         Guided Arrow - less mana
+//         Strafe - less mana
+
+// Assassin
+//     Shadow Discipline
+//         Psychic Hammer
+
+// Barbarian
+//     Warcies
+//         Increased Stamina - do something else since we removed stamina drain?
+
+// Sorceress
+//     Lightning
+//         Thunderstorm - Make it not suck, longer duration
+//     Fire
+//         Blaze - More walking speed?
+
+// Necromancer
+//     Poison and Bone
+//         Bone Spirit - More damage? less mana?
+
+// Druid
+//     Summoning
+//         Spirits - Too squishy
+//         Spirit of barbs - Not enough damage
+//         Vines - Too squishy
+
+// # PAUSED
+// Paladin
+//     Sanctuary
+//     haven't found how to make it target demons toblock
